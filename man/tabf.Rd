@@ -4,24 +4,27 @@
 \alias{tabf}
 \title{Generate Epidemiological Table 1 (Column Percentages)}
 \usage{
-tabf(dat1, stratas, catVars, conVars)
+tabf(dat1, stratas = NULL, catVars = NULL, conVars = NULL)
 }
 \arguments{
 \item{dat1}{A data frame.}
 
-\item{stratas}{A character string specifying the stratifying variable (e.g., "sex" or "disease_status"). If not stratifying, provide a dummy variable.}
+\item{stratas}{A character string specifying the stratifying variable (e.g., "sex"). If NULL, generates a univariate Table 1 (Total column only).}
 
-\item{catVars}{A character vector of categorical variable names. Can be missing.}
+\item{catVars}{A character vector of categorical variable names. Can be NULL.}
 
-\item{conVars}{A character vector of continuous variable names. Can be missing.}
+\item{conVars}{A character vector of continuous variable names. Can be NULL.}
 }
 \value{
-A formatted data frame ready for HTML/Markdown rendering with \code{Variables}, \code{Values}, strata levels, and \code{p.value}.
+A formatted data frame ready for HTML/Markdown rendering with \code{Variables}, \code{Values}, strata levels, and \code{p.value} (if stratas is provided).
 }
 \description{
 Creates a standardized 'Table 1' (baseline characteristics) commonly used in public health and epidemiological research.
 For categorical variables, it calculates counts and column percentages. For continuous variables, it calculates means and standard deviations. It automatically appends p-values using chi-square tests and t-tests.
 }
 \examples{
-# tabf(mydata, "disease", c("sex", "smoking"), c("age", "bmi"))
+\dontrun{
+tabf(mydata, "disease", c("sex", "smoking"), c("age", "bmi"))
+tabf(mydata, NULL, c("sex", "smoking"), c("age", "bmi")) # Univariate
+}
 }

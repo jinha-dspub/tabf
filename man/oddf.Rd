@@ -4,10 +4,12 @@
 \alias{oddf}
 \title{Formatting Logistic Regression Summary (Single Model)}
 \usage{
-oddf(a)
+oddf(a, plain = FALSE)
 }
 \arguments{
 \item{a}{A fitted logistic regression model object.}
+
+\item{plain}{Logical. If \code{TRUE}, returns plain text without HTML \verb{<b>}/\verb{<i>} tags (suitable for CSV/Typst/kable). Default is \code{FALSE}.}
 }
 \value{
 A formatted data frame with columns \code{variables}, \code{values}, and \code{OR95CI}.
@@ -16,5 +18,8 @@ A formatted data frame with columns \code{variables}, \code{values}, and \code{O
 Parses a single logistic regression model into a formatted data frame showing variables, levels (values), and a combined \verb{OR (95\% CI)} column. It automatically highlights significant findings (p < 0.05) using Markdown/HTML bold tags and marks reference groups.
 }
 \examples{
-# oddf(glm(outcome ~ age + sex, family = binomial))
+\dontrun{
+oddf(glm(outcome ~ age + sex, family = binomial))
+oddf(glm(outcome ~ age + sex, family = binomial), plain = TRUE)
+}
 }

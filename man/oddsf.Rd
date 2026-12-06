@@ -18,5 +18,7 @@ A data frame juxtaposing the OR (95\% CI) of the supplied models side-by-side.
 Takes multiple logistic regression models (e.g., sequentially adjusted models M1, M2, M3) and combines their \code{oddf()} outputs into a single, comprehensive comparison table. Essential for Phase 4 of epidemiological research.
 }
 \examples{
-# oddsf(mod1, mod2, mod3, model_names = c("Crude", "+ Age/Sex", "Fully Adjusted"))
+\dontrun{
+oddsf(mod1, mod2, mod3, model_names = c("Crude", "+ Age/Sex", "Fully Adjusted"))
+}
 }

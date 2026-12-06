@@ -2,3 +2,8 @@
 ^\.Rproj\.user$
 ^bkup$
 ^CLAUDE\.md$
+^tabf_manual\.md$
+^gitinformation$
+^vignettes$
+^rscript$
+^\.claude$

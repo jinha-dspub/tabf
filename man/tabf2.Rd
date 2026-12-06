@@ -4,16 +4,16 @@
 \alias{tabf2}
 \title{Generate Epidemiological Table 1 (Row Percentages)}
 \usage{
-tabf2(dat1, stratas, catVars, conVars)
+tabf2(dat1, stratas = NULL, catVars = NULL, conVars = NULL)
 }
 \arguments{
 \item{dat1}{A data frame.}
 
-\item{stratas}{A character string specifying the stratifying variable (e.g., "disease_status").}
+\item{stratas}{A character string specifying the stratifying variable (e.g., "disease_status"). If NULL, generates univariate summary.}
 
-\item{catVars}{A character vector of categorical variable names.}
+\item{catVars}{A character vector of categorical variable names. Can be NULL.}
 
-\item{conVars}{A character vector of continuous variable names.}
+\item{conVars}{A character vector of continuous variable names. Can be NULL.}
 }
 \value{
 A formatted data frame ready for HTML/Markdown rendering.
@@ -23,5 +23,7 @@ Similar to \code{tabf()}, but for categorical variables, it calculates row perce
 Useful when the strata variable represents an outcome and you want to see the prevalence/incidence across different category levels (e.g., prevalence of disease by age group).
 }
 \examples{
-# tabf2(mydata, "disease_outcome", c("age_group", "occupation"))
+\dontrun{
+tabf2(mydata, "disease_outcome", c("age_group", "occupation"))
+}
 }

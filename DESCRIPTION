@@ -1,16 +1,17 @@
 Package: tabf
 Title: table function for public health
-Version: 0.0.1.2
+Version: 0.1.0
 Authors@R: 
     person("jinha", "yoon", , "jinha@dspubs.org", role = c("aut", "cre"),
            comment = c(ORCID = "https://orcid.org/0000-0003-4198-2955"))
 Description: Provides functions for generating epidemiological baseline characteristics
-    (Table 1), logistic/linear regression model summaries, interaction analysis,
-    and forest plot visualization. Optimized for the AMH Framework.
+    (Table 1, including complex survey-weighted svyTabf), logistic/linear regression
+    model summaries, multi-survey pooled sensitivity tables (poolTabf), E-value
+    confounding sensitivity (evaluef), additive interaction (rerif), and dual
+    HTML/Quarto-Typst (kable) output. Optimized for the AMH and OpenCDM Frameworks.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Imports:
     dplyr,
     tidyr,
@@ -23,3 +24,9 @@ Imports:
     stats,
     utils,
     ggplot2
+Suggests:
+    survey,
+    knitr,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

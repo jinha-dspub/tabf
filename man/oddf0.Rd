@@ -16,5 +16,7 @@ A data frame with columns \code{variables}, \code{values}, \code{or}, \code{ll},
 Similar to \code{oddf()}, but instead of formatting the output into a single \verb{OR (95\% CI)} string, it returns the raw numeric values (\code{or}, \code{ll}, \code{ul}) in separate columns. Useful for downstream plotting (e.g., Forest plots).
 }
 \examples{
-# oddf0(mod) 
+\dontrun{
+oddf0(mod) 
+}
 }

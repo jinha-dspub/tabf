@@ -20,5 +20,7 @@ A nested tibble containing the \code{variables} names and the formatted \code{p.
 This function computes the p-values from a Pearson's Chi-squared test for multiple categorical variables against a stratifying variable. It is a core utility for generating Phase 3 Table 1 characteristics in epidemiological research.
 }
 \examples{
-# tab.Chisq(mydata, "exposure_group", c("sex", "age_group"))
+\dontrun{
+tab.Chisq(mydata, "exposure_group", c("sex", "age_group"))
+}
 }

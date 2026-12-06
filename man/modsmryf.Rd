@@ -16,5 +16,7 @@ A matrix containing the exponentiated coefficients (OR), lower and upper 95\% co
 Extracts and exponentiates coefficients to calculate Odds Ratios (OR) and 95\% Confidence Intervals (CI), along with p-values from a binary logistic regression model.
 }
 \examples{
-# modsmryf(glm(outcome ~ exposure, family = binomial, data = mydata))
+\dontrun{
+modsmryf(glm(outcome ~ exposure, family = binomial, data = mydata))
+}
 }

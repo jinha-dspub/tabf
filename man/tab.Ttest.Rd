@@ -2,7 +2,7 @@
 % Please edit documentation in R/tabf.R
 \name{tab.Ttest}
 \alias{tab.Ttest}
-\title{Calculate T-Test Results for Table 1}
+\title{Calculate T-Test / ANOVA Results for Table 1}
 \usage{
 tab.Ttest(dat1, stratas, conVars)
 }
@@ -17,8 +17,10 @@ tab.Ttest(dat1, stratas, conVars)
 A nested tibble containing the \code{variables} names and the formatted \code{p.value} (as "<0.001" or a 3-decimal string).
 }
 \description{
-This function computes p-values using Student's t-test for comparing the means of multiple continuous variables across a two-level stratifying variable. Used in Phase 3 Table 1 construction.
+This function computes p-values directly for comparing the means of multiple continuous variables across a stratifying variable. It performs Student's t-test for binary stratas and ANOVA for stratas with 3 or more levels. Used in Phase 3 Table 1 construction.
 }
 \examples{
-# tab.Ttest(mydata, "exposure_binary", c("age", "bmi"))
+\dontrun{
+tab.Ttest(mydata, "exposure_binary", c("age", "bmi"))
+}
 }

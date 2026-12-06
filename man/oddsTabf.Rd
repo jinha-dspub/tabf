@@ -2,21 +2,39 @@
 % Please edit documentation in R/tabf.R
 \name{oddsTabf}
 \alias{oddsTabf}
-\title{Multiple Logistic Regression Models Summary Table (HTML)}
+\title{Multiple Logistic Regression Models Summary Table (HTML / Data Frame / Kable)}
 \usage{
-oddsTabf(..., model_names = NULL)
+oddsTabf(
+  ...,
+  model_names = NULL,
+  format = c("html", "df", "kable"),
+  evalue = FALSE,
+  rare = TRUE,
+  caption = NULL
+)
 }
 \arguments{
-\item{...}{Multiple fitted logistic regression model objects.}
+\item{...}{Multiple fitted logistic regression model objects (\code{glm} or \code{survey::svyglm}).}
 
 \item{model_names}{An optional character vector of names for the models.}
+
+\item{format}{Output format: \code{"html"} (default, backward compatible), \code{"df"} (plain tibble), or \code{"kable"} (\code{knitr::kable} for Typst/PDF/Markdown).}
+
+\item{evalue}{Logical. If \code{TRUE}, appends an \code{E-value (Point / CI)} column computed from the final model. Default is \code{FALSE}.}
+
+\item{rare}{Logical. Passed to \code{evaluef()} when \code{evalue = TRUE}. Default is \code{TRUE}.}
+
+\item{caption}{Optional table caption override.}
 }
 \value{
-An \code{htmlTable} object ready for viewing or knitting in an RMarkdown/Quarto document.
+An \code{htmlTable}, \code{tibble}, or \code{knitr_kable} object depending on \code{format}.
 }
 \description{
-Similar to \code{oddsf()}, but immediately renders the output as a styled HTML table using the \code{htmlTable} package.
+Similar to \code{oddsf()}, rendering side-by-side logistic or \code{svyglm} model comparisons as a styled HTML table (\code{format = "html"}, default), a clean plain-text tibble (\code{format = "df"}), or a \code{knitr::kable} object (\code{format = "kable"}, ideal for Quarto/Typst PDF). Optionally appends a VanderWeele & Ding E-value column for the last (primary) model.
 }
 \examples{
-# oddsTabf(mod1, mod2)
+\dontrun{
+oddsTabf(mod1, mod2)
+oddsTabf(mod1, mod2, model_names = c("Crude", "Adjusted"), format = "kable", evalue = TRUE)
+}
 }
